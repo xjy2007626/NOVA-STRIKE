@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA STRIKE · 星际战机</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="960" height="540"></canvas>
+
+  <!-- 顶部 HUD -->
+  <div id="hud" class="hidden">
+    <div id="top-left"><span class="lbl">SCORE</span><b id="score">0</b></div>
+    <div id="top-right">
+      <div id="timedBox" class="rightbox"><span class="lbl">TIME</span><b id="timer">03:00</b></div>
+      <div id="lbBox" class="rightbox hidden"><div class="lbl">RANK · TOP5</div><ol id="lbList"></ol></div>
+    </div>
+    <div id="bossstrip" class="hidden"><span class="lbl">BOSS</span><div class="bar wide"><div id="bossbar"></div></div></div>
+    <div id="bottom-left"><span class="lbl">NICK</span><b id="nick">-</b><span class="lbl">LV</span><b id="wlv">1</b></div>
+    <div id="playerbox">
+      <div class="prow"><span class="lbl">盾</span><b id="hp">100</b></div>
+      <div class="bar hp"><div id="hpbar"></div></div>
+      <div class="bar slim"><div id="energybar"></div></div>
+    </div>
+    <button class="btn mini" id="home-btn">返 回 主 页</button>
+    <button id="ultra-btn" class="hidden">大 招</button>
+  </div>
+  <div id="rotate-hint" class="hidden">请横屏游玩<br>请旋转手机为你赢下战机</div>
+
+  <!-- 昵称登录弹窗 -->
+  <div id="nick-modal">
+    <div class="card">
+      <h2 class="mtitle">登 录 飞 行 员</h2>
+      <input id="nick-input" maxlength="12" placeholder="输入你的昵称">
+      <button class="btn" id="nick-btn">进 入 星 域</button>
+    </div>
+  </div>
+
+  <!-- 主菜单 / 开屏 -->
+  <div id="menu">
+    <div class="scanlines"></div>
+    <h1 class="title">NOVA&nbsp;STRIKE</h1>
+    <div class="sub">/ 星际战机 · 科技弹幕 · 在线排行榜 /</div>
+    <div id="modes">
+      <button class="mode" data-mode="timed">
+        <span class="mname">限时挑战</span><span class="mdesc">共 3 分钟 · 前 2 分钟清理小怪 · 最后 1 分钟迎战大 Boss</span>
+      </button>
+      <button class="mode" data-mode="endless">
+        <span class="mname">无尽模式</span><span class="mdesc">打满 3 分钟出 Boss · 清灭后继续无尽 · 右上实时积分榜</span>
+      </button>
+    </div>
+    <div class="help">←↑↓→ / WASD 移动 · 自动开火 · 能量满按 E 放大招 · 右下角可随时返回主页</div>
+    <div class="vol"><span class="lbl">音量</span><input id="vol" type="range" min="0" max="1" step="0.05" value="0.5"></div>
+    <button class="btn ghost" id="rank-btn">查看排行榜</button>
+  </div>
+
+  <!-- 结算 / 排行榜 -->
+  <div id="overlay">
+    <div id="ranklist" class="panel hidden">
+      <h2 class="mtitle">本 地 排 行 榜</h2>
+      <div class="tabs">
+        <button class="tab active" data-tab="timed">限时</button>
+        <button class="tab" data-tab="endless">无尽</button>
+      </div>
+      <ol id="ranklist-body"></ol>
+      <button class="btn" id="rank-close">关 闭</button>
+    </div>
+    <div id="gresult" class="panel hidden">
+      <h2 class="mtitle">战 斗 结 束</h2>
+      <div class="res"><span>本局得分</span><b id="res-score">0</b></div>
+      <div class="res slim"><span>我的无尽最佳 / 排名</span><b id="res-best">-</b></div>
+      <div class="btnrow">
+        <button class="btn" id="again-btn">再 战 一 局</button>
+        <button class="btn ghost" id="back-btn">返 回 菜 单</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="./config.js"></script>
+<script src="./net.js"></script>
+<script src="./game.js"></script>
+</body>
+</html>
